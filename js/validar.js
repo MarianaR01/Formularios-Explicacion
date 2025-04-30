@@ -4,15 +4,44 @@ const nombreCompleto = document.querySelector("#nombreCompleto");
 nombreCompleto.addEventListener("focusout", (event) => {
     // console.log("Me ha llegado el evento focusout, que el blur no se propaga");
 
-    const patron;
+    const patron = /^([A-ZÁÉÍÓÚ]{1}[a-zñáéíóú]+[\s]?)+$/;
+
     // Determinar quien es el target del objeto event
     const quienPerdioElFoco = event.target.getAttribute("id");
 
+    const inputNombre = document.querySelector("#nombre");
+    const inputPrimerApellido = document.querySelector("#primerApellido");
+    const inputSegundoApellido = document.querySelector("#segundoApellido");
+
+    const badNameInfo = document.querySelector("#badNameInfo");
+    const badPrimerApellidoInfo = document.querySelector("#badPrimerApellidoInfo");
+    const badSegundoApellidoInfo = document.querySelector("#badSegundoApellidoInfo");
+
+
     if(quienPerdioElFoco === "nombre") {
         console.log("El foco lo perdio el campo nombre");
+        if(!patron.test(inputNombre.value)) {
+            badNameInfo.style.display = "block";
+            inputNombre.focus();
+        } else {
+            badNameInfo.style.display = "none";
+        }
+        
     } else if(quienPerdioElFoco == "primerApellido") {
         console.log("El foco lo perdio el campo primerApellido");
+        if(!patron.test(inputPrimerApellido.value)) {
+            badPrimerApellidoInfo.style.display = "block";
+            inputPrimerApellido.focus();
+        } else {
+            badPrimerApellidoInfo.style.display = "none";
+        }
     } else {
         console.log("El foco lo perdio el campo segundoApellido");
+        if(!patron.test(inputSegundoApellido.value)) {
+            badSegundoApellidoInfo.style.display = "block";
+            inputSegundoApellido.focus();
+        } else {
+            badSegundoApellidoInfo.style.display = "none";
+        }
     }
 });
