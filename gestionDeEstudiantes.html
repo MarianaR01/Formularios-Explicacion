@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formularios</title>
+    <link rel="stylesheet" href="css/validar.css">
+    <script type="module" src="js/validar.js"></script>
 </head>
 <body>
     <h1>Gestión de Estudiantes de un Centro de Estudios Fictísio</h1>
@@ -40,8 +42,35 @@
      -->
 
     <form action="#" method="post">
-        <label for="nombre">Nombre: </label>
-        <input type="text" id="nombre" name="nombre">
+        <div>
+            <label for="nombre">Nombre: </label>
+            <input type="text" id="nombre" name="nombre" required 
+                 pattern="^([A-ZÁÉÍÓÚ]{1}[a-zñáéíóú]+[\s]+)+$">
+            <span id="badNameInfo">!!! La primera letra tiene que ser en mayusculas, 
+                no se adminten numeros ni carecteres epeciales !!!</span>
+        </div>
+        <div>
+            <label for="primerApellido">Primer Apellido: </label>
+            <input type="text" id="primerApellido" name="primerApellido" required>
+        </div>
+        <div>
+            <label for="segundoApellido">Segundo Apellido: </label>
+            <input type="text" id="segundoApellido" name="segundoApellido">
+        </div>
+        <div>
+            <label for="email">Correo Electrónico: </label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+            <label for="fechaNacimiento">Fecha de Nacimiento: </label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+        </div>
+        <div>
+            <label for="fechaAlta">Fecha de Alta: </label>
+            <input type="datetime-local" id="fechaAlta" name="fechaAlta" required>
+        </div>
+
+
 
 
         <input type="submit" value="Alta/Modificacion">
