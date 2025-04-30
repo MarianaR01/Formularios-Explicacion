@@ -5,11 +5,21 @@ input:invalid {
     background-color: red;
 }
 
+input:invalid + span:after {
+    content: " ❌";
+}
+
 input:valid {
     background-color: whitesmoke;
 }
 
-#badNameInfo {
+input:valid + span:after {
+    content: " ✔️";
+}
+
+#badNameInfo,
+#badPrimerApellidoInfo,
+#badSegundoApellidoInfo {
     background-color: red;
     border: 2px solid black;
     color: black;
@@ -17,4 +27,10 @@ input:valid {
     border-radius: 5px;
     display: none;
     /* visibility: hidden; */
+}
+
+#badNameInfo::after, 
+#badPrimerApellidoInfo::after,
+#badSegundoApellidoInfo:after {
+    content: "!!! La primera letra tiene que ser en mayusculas, no se adminten numeros ni carecteres epeciales !!!";
 }

@@ -43,19 +43,25 @@
 
     <form action="#" method="post">
         <div>
-            <label for="nombre">Nombre: </label>
+            <label for="nombre">Nombre: </label><span aria-label="required">*</span>
             <input type="text" id="nombre" name="nombre" required 
-                 pattern="^([A-ZÁÉÍÓÚ]{1}[a-zñáéíóú]+[\s]+)+$">
-            <span id="badNameInfo">!!! La primera letra tiene que ser en mayusculas, 
-                no se adminten numeros ni carecteres epeciales !!!</span>
+                 pattern="^([A-ZÁÉÍÓÚ]{1}[a-zñáéíóú]+[\s]?)+$">
+            <span></span>
+            <span id="badNameInfo"></span>
         </div>
         <div>
-            <label for="primerApellido">Primer Apellido: </label>
-            <input type="text" id="primerApellido" name="primerApellido" required>
+            <label for="primerApellido">Primer Apellido: </label><span aria-label="required">*</span>
+            <input type="text" id="primerApellido" name="primerApellido" required
+            pattern="^([A-ZÁÉÍÓÚ]{1}[a-zñáéíóú]+[\s]?)+$">
+            <span></span>
+            <span id="badPrimerApellidoInfo"></span>
         </div>
         <div>
             <label for="segundoApellido">Segundo Apellido: </label>
-            <input type="text" id="segundoApellido" name="segundoApellido">
+            <input type="text" id="segundoApellido" name="segundoApellido"
+            pattern="^([A-ZÁÉÍÓÚ]{1}[a-zñáéíóú]+[\s]?)+$">
+            <span></span>
+            <span id="badSegundoApellidoInfo"></span>
         </div>
         <div>
             <label for="email">Correo Electrónico: </label>
