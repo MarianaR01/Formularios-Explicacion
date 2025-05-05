@@ -45,3 +45,19 @@ nombreCompleto.addEventListener("focusout", (event) => {
         }
     }
 });
+
+/* Utilizando los metodos y propiedades de Constraint Validation API para realizar una validacion sencilla de 
+un control del formulario a traves del cual se solicita el email. 
+
+Esta API es util, en primer lugar para personalizar los mensajes de error que por defecto se generan cuando
+un control del formulario tiene uno o varios valores invalidos */
+
+const email = document.querySelector("#email");
+
+email.addEventListener("input", (event) => {
+    if (email.validity.typeMismatch) {
+        email.setCustomValidity("El correo introducido no cumple con el formato esperado");
+    } else {
+        email.setCustomValidity("");
+    }
+});
