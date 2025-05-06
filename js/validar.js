@@ -18,18 +18,18 @@ nombreCompleto.addEventListener("focusout", (event) => {
     const badSegundoApellidoInfo = document.querySelector("#badSegundoApellidoInfo");
 
 
-    if(quienPerdioElFoco === "nombre") {
+    if (quienPerdioElFoco === "nombre") {
         console.log("El foco lo perdio el campo nombre");
-        if(!patron.test(inputNombre.value)) {
+        if (!patron.test(inputNombre.value)) {
             badNameInfo.style.display = "block";
             inputNombre.focus();
         } else {
             badNameInfo.style.display = "none";
         }
-        
-    } else if(quienPerdioElFoco == "primerApellido") {
+
+    } else if (quienPerdioElFoco == "primerApellido") {
         console.log("El foco lo perdio el campo primerApellido");
-        if(!patron.test(inputPrimerApellido.value)) {
+        if (!patron.test(inputPrimerApellido.value)) {
             badPrimerApellidoInfo.style.display = "block";
             inputPrimerApellido.focus();
         } else {
@@ -37,7 +37,7 @@ nombreCompleto.addEventListener("focusout", (event) => {
         }
     } else {
         console.log("El foco lo perdio el campo segundoApellido");
-        if(!patron.test(inputSegundoApellido.value)) {
+        if (!patron.test(inputSegundoApellido.value)) {
             badSegundoApellidoInfo.style.display = "block";
             inputSegundoApellido.focus();
         } else {
@@ -53,11 +53,61 @@ Esta API es util, en primer lugar para personalizar los mensajes de error que po
 un control del formulario tiene uno o varios valores invalidos */
 
 const email = document.querySelector("#email");
+const emailValidationError = document.querySelector("#emailValidationError");
+
+// Queremos validar que: 
+// 
+// 1. Que la direccion de correos haya sido suministrada, es decir, que no este vacio.
+// 2. El dominio del correo se corresponda con @gmail.com
+// 3. Que la sintaxis sea la correcta
+// 4. La cantidad de caracteres no sea menor que 8
+
+let valid = true;
 
 email.addEventListener("input", (event) => {
+
+    email.setCustomValidity("");
+
+    emailValidationError.textContent = "";
+
+    if (email.validity.valueMissing) {
+        emailValidationError.textContent = "Se espera que ingrese una direccion de correos";
+        return ;
+    }
+
+    // Si la sintaxis no es la esperada
     if (email.validity.typeMismatch) {
-        email.setCustomValidity("El correo introducido no cumple con el formato esperado");
+        emailValidationError.textContent = "Sintanxis incorrecta, falta @, o caracteres despues de la @";
+        return;
+    } 
+
+    // Si la cantidad de caracteres es menor que 8
+    if (email.validity.tooShort) {
+        emailValidationError.textContent = `Ha suministrado ${email.value.length} caracteres 
+                                            y como minimo tiene que tener ${email.minLength}`;
+        return;
+    } 
+
+    // Valido que el correo sea del dominio de @gmail.com
+
+    if (!email.value.endsWith("@gmail.com")) {
+        emailValidationError.textContent = "No es del dominio @gmail.com";
+        email.setCustomValidity("No es del dominio @gmail");
+        valid = false;
     } else {
-        email.setCustomValidity("");
+        valid = true;
+    }
+
+});
+
+// Si hay algun elemento HTML, es decir, algun control del formulario,
+// que no es valido, pues hay que impedir el envio del formulario.
+
+const formulario = document.querySelector("#frm1");
+
+formulario.addEventListener("submit", (event) => {
+    if (!valid) {
+        event.preventDefault();
+        event.stopPropagation();
     }
 });
