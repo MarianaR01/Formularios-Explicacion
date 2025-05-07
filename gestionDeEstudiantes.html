@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formularios</title>
     <link rel="stylesheet" href="css/validar.css">
+    <link rel="stylesheet" href="css/estilos.css">
     <script type="module" src="js/validar.js"></script>
+    <script type="module" src="js/mascotas.js"></script>
 </head>
 <body>
     <h1>Gestión de Estudiantes de un Centro de Estudios Fictísio</h1>
@@ -84,6 +86,47 @@
             <input type="datetime-local" id="fechaAlta" name="fechaAlta" required>
         </div>
 
+        <div>
+            <fieldset>
+                <legend>Genero</legend>
+                <label for="mujer">Mujer: </label>
+                <input type="radio" id="mujer" value="MUJER" name="genero">
+                <label for="hombre">Hombre: </label>
+                <input type="radio" id="hombre" value="HOMBRE" name="genero">
+                <label for="otro">Otro: </label>
+                <input type="radio" id="otro" value="OTRO" name="genero">
+            </fieldset>
+        </div>
+
+        <div>
+            <label for="facultad">Facultad: </label>
+            <select name="facultad" id="facultad" required>
+                <option></option>
+                <option value="informatica">Informática</option>
+                <option value="medicina">Medicina</option>
+                <option value="electrica">Ing. Eléctrica</option>
+                <option value="matematicas">Matemáticas</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="tieneMascotas">¿Tiene mascotas?: </label>
+            <input type="checkbox" id="tieneMascotas" name="tieneMascotas">
+            <div id="grupoMascotas">
+                <label for="mascotas" id="etiquetaMascotas">Mascotas: </label>
+                <select name="mascotas" id="mascotas" multiple>
+                    <option></option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="otro">Otro Tipo</option>
+                </select>
+                <label for="description" id="descriptionMascota">Describir el Otro Tipo de Mascota: </label>
+                <textarea name="description" id="description">
+    
+                </textarea>
+            </div>
+
+        </div>
 
 
 
