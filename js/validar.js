@@ -62,7 +62,7 @@ const emailValidationError = document.querySelector("#emailValidationError");
 // 3. Que la sintaxis sea la correcta
 // 4. La cantidad de caracteres no sea menor que 8
 
-let valid = true;
+// let valid = true;
 
 email.addEventListener("input", (event) => {
 
@@ -90,24 +90,14 @@ email.addEventListener("input", (event) => {
 
     // Valido que el correo sea del dominio de @gmail.com
 
-    if (!email.value.endsWith("@gmail.com")) {
+/*     if (!email.value.endsWith("@gmail.com")) {
         emailValidationError.textContent = "No es del dominio @gmail.com";
         email.setCustomValidity("No es del dominio @gmail");
         valid = false;
     } else {
         valid = true;
-    }
+    } */
 
 });
 
-// Si hay algun elemento HTML, es decir, algun control del formulario,
-// que no es valido, pues hay que impedir el envio del formulario.
 
-const formulario = document.querySelector("#frm1");
-
-formulario.addEventListener("submit", (event) => {
-    if (!valid) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
-});

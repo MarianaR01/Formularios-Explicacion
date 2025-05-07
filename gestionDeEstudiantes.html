@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/estilos.css">
     <script type="module" src="js/validar.js"></script>
     <script type="module" src="js/mascotas.js"></script>
+    <script type="module" src="js/array-estudiantes.js"></script>
 </head>
 <body>
     <h1>Gestión de Estudiantes de un Centro de Estudios Fictísio</h1>
@@ -43,7 +44,7 @@
      
      -->
 
-    <form action="#" method="post" id="frm1" novalidate>
+    <form action="#" method="post" id="frm1">
         <div id="nombreCompleto">
             <div>
                 <label for="nombre">Nombre: </label><span aria-label="required">*</span>
@@ -118,7 +119,9 @@
                     <option></option>
                     <option value="perros">Perros</option>
                     <option value="gatos">Gatos</option>
-                    <option value="otro">Otro Tipo</option>
+                    <option value="otro">Otr    if (!formulario.checkValidity()) {
+                        return;
+                    }o Tipo</option>
                 </select>
                 <label for="description" id="descriptionMascota">Describir el Otro Tipo de Mascota: </label>
                 <textarea name="description" id="description">
@@ -132,5 +135,27 @@
 
         <input type="submit" value="Alta/Modificacion">
     </form>
+
+    <h2>Estudiantes dados de alta</h2>
+
+    <div id="tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Primer Apellido</th>
+                    <th>Segundo Apellido</th>
+                    <th>Correo</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Fecha de Alta</th>
+                    <th>Genero</th>
+                    <th>Facultad</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>
