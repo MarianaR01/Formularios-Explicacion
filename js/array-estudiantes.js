@@ -106,7 +106,7 @@ const htabla = document.querySelector("#hTabla");
 btnEjercicio1.addEventListener("click", (event) => {
 
     // Cambiar el texto del encabezado
-    htabla.textContent = "Estudiantes dados de alta en el 2023";
+    htabla.textContent = "Estudiantes dados de alta en el 2023 o posterior";
 
     // Recorrer el array de estudiantes y obtener un nuevo array filtrado, por las condiciones requeridas
     // que cumplan conque han sido dados de alta en el 2023 o posteriormente
@@ -115,6 +115,35 @@ btnEjercicio1.addEventListener("click", (event) => {
         .filter(estudiante => new Date(estudiante.fechaAlta).getFullYear() >= 2023);
 
     pintarTabla(arrayEstudianteFiltrado);
+
+    
+});
+
+const btnEjercicio2 = document.querySelector("#btnEj2");
+
+btnEjercicio2.addEventListener("click", (event) => {
+
+    // Cambiar el texto del encabezado
+    htabla.textContent = "Estudiantes con salario superior a la media";
+
+    // Recorrer el array de estudiantes y obtener el salario promedio
+
+    let totalEstudiantes = 0;
+    let sumatoriaSalarios = 0
+
+    arrayEstudiantes.forEach(estudiante => {
+       sumatoriaSalarios +=  Number.parseInt(estudiante.salario);
+       totalEstudiantes++;
+    });
+
+    const salarioPromedio = sumatoriaSalarios / totalEstudiantes;
+
+    // Recorrer el array de Estudiantes y obtener un nuevo array con los estudiantes con salario superior a 
+    // a la medio
+
+    const arrayResultante = arrayEstudiantes.filter(estudiante => estudiante.salario > salarioPromedio);
+
+    pintarTabla(arrayResultante);
 
     
 });
