@@ -15,5 +15,76 @@ formulario.addEventListener("submit", (event) => {
 
     // Crear un objeto estudiante con los datos de los controles del 
     // formulario
-    alert("Controles del formulario son validos");
+    // alert("Controles del formulario son validos");
+
+    // Objeto estudiante
+    const estudiante = new Object();
+
+    estudiante.nombre = document.querySelector("#nombre").value;
+    estudiante.primerApellido = document.querySelector("#primerApellido").value;
+    estudiante.segundoApellido = document.querySelector("#segundoApellido").value;
+    estudiante.email = document.querySelector("#email").value;
+    estudiante.fechaNacimiento = document.querySelector("#fechaNacimiento").value;
+    estudiante.fechaAlta = document.querySelector("#fechaAlta").value;
+
+    estudiante.genero = document.querySelector("[name='genero']:checked").value;
+
+    estudiante.facultad = document.querySelector("#facultad").value;
+    estudiante.salario = document.querySelector("#beca").value;
+
+    // Comprobar si el objeto estudiant se ha creado correctamente
+    console.log(estudiante);
+
+    // Limpiar formulario
+    formulario.reset();
+
+    // Agregar el estudiante al array de Estudiantes
+
+    arrayEstudiantes.push(estudiante);
+
+    console.log(arrayEstudiantes);
+
+    const cuerpoTabla = document.querySelector("#bodyTable");
+
+    // Recorrer al array de Estudiantes y agregarlos a la tabla de estudiantesdocument.querySelector("#bodyTable")
+    // Primero eliminar las filas de las tabla
+    while (cuerpoTabla.hasChildNodes()) 
+        cuerpoTabla.removeChild(cuerpoTabla.firstChild);
+
+    for (const objEstudiante of arrayEstudiantes) {
+        const fila = document.createElement("tr");
+
+        const tdNombre = document.createElement("td");
+        const tdPrimerApellido = document.createElement("td");
+        const tdSegundoApellido = document.createElement("td");
+        const tdCorreo = document.createElement("td");
+        const tdFechaNacimiento = document.createElement("td");
+        const tdFechaAlta = document.createElement("td");
+        const tdGenero = document.createElement("td");
+        const tdFacultad = document.createElement("td");
+        const tdSalario = document.createElement("td");
+
+        tdNombre.textContent = objEstudiante.nombre;
+        tdPrimerApellido.textContent = objEstudiante.primerApellido;
+        tdSegundoApellido.textContent = objEstudiante.segundoApellido;
+        tdCorreo.textContent = objEstudiante.email;
+        tdFechaNacimiento.textContent = objEstudiante.fechaNacimiento;
+        tdFechaAlta.textContent = objEstudiante.fechaAlta;
+        tdGenero.textContent = objEstudiante.genero;
+        tdFacultad.textContent = objEstudiante.facultad;
+        tdSalario.textContent = objEstudiante.salario;
+
+        fila.appendChild(tdNombre);
+        fila.appendChild(tdPrimerApellido);
+        fila.appendChild(tdSegundoApellido);
+        fila.appendChild(tdCorreo);
+        fila.appendChild(tdFechaNacimiento);
+        fila.appendChild(tdFechaAlta);
+        fila.appendChild(tdGenero);
+        fila.appendChild(tdFacultad);
+        fila.appendChild(tdSalario);
+
+        cuerpoTabla.appendChild(fila);
+    }
+
 });

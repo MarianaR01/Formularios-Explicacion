@@ -111,6 +111,11 @@
         </div>
 
         <div>
+            <label for="beca">Beca/Salario: </label>
+            <input type="number" id="beca" name="beca">
+        </div>
+
+        <div>
             <label for="tieneMascotas">¿Tiene mascotas?: </label>
             <input type="checkbox" id="tieneMascotas" name="tieneMascotas">
             <div id="grupoMascotas">
@@ -119,9 +124,7 @@
                     <option></option>
                     <option value="perros">Perros</option>
                     <option value="gatos">Gatos</option>
-                    <option value="otro">Otr    if (!formulario.checkValidity()) {
-                        return;
-                    }o Tipo</option>
+                    <option value="otro">Otro Tipo</option>
                 </select>
                 <label for="description" id="descriptionMascota">Describir el Otro Tipo de Mascota: </label>
                 <textarea name="description" id="description">
@@ -150,10 +153,11 @@
                     <th>Fecha de Alta</th>
                     <th>Genero</th>
                     <th>Facultad</th>
+                    <th>Beca/Salario</th>
                 </tr>
             </thead>
-            <tbody>
-
+            <tbody id="bodyTable">
+                
             </tbody>
         </table>
     </div>
