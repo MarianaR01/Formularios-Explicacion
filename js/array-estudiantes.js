@@ -5,7 +5,11 @@ const arrayEstudiantes = [];
 
 const formulario = document.querySelector("#frm1");
 
+
 formulario.addEventListener("submit", (event) => {
+
+    document.querySelector("#hTabla").textContent = "Estudiantes dados de alta";
+
     event.preventDefault();
     event.stopPropagation();
 
@@ -44,14 +48,20 @@ formulario.addEventListener("submit", (event) => {
 
     console.log(arrayEstudiantes);
 
+    pintarTabla(arrayEstudiantes);
+
+});
+
+function pintarTabla(arrayDeLosEstudiantes) {
     const cuerpoTabla = document.querySelector("#bodyTable");
 
     // Recorrer al array de Estudiantes y agregarlos a la tabla de estudiantesdocument.querySelector("#bodyTable")
     // Primero eliminar las filas de las tabla
-    while (cuerpoTabla.hasChildNodes()) 
+    while (cuerpoTabla.hasChildNodes())
         cuerpoTabla.removeChild(cuerpoTabla.firstChild);
 
-    for (const objEstudiante of arrayEstudiantes) {
+
+    for (const objEstudiante of arrayDeLosEstudiantes) {
         const fila = document.createElement("tr");
 
         const tdNombre = document.createElement("td");
@@ -86,5 +96,25 @@ formulario.addEventListener("submit", (event) => {
 
         cuerpoTabla.appendChild(fila);
     }
+}
 
+
+const btnEjercicio1 = document.querySelector("#btnEj1");
+const htabla = document.querySelector("#hTabla");
+
+
+btnEjercicio1.addEventListener("click", (event) => {
+
+    // Cambiar el texto del encabezado
+    htabla.textContent = "Estudiantes dados de alta en el 2023";
+
+    // Recorrer el array de estudiantes y obtener un nuevo array filtrado, por las condiciones requeridas
+    // que cumplan conque han sido dados de alta en el 2023 o posteriormente
+
+    const arrayEstudianteFiltrado = arrayEstudiantes
+        .filter(estudiante => new Date(estudiante.fechaAlta).getFullYear() >= 2023);
+
+    pintarTabla(arrayEstudianteFiltrado);
+
+    
 });
