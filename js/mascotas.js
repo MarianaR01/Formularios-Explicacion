@@ -32,3 +32,25 @@ mascotas.addEventListener("change", () => {
     }
 
 });
+
+/* Gestion de la foto del estudiante */
+
+const imgFile = document.querySelector("#imgFile");
+const imgEstudiante = document.querySelector("#imgEstudiante");
+
+imgFile.addEventListener("change", (event) => {
+    // La API FileReader, maneja los archivos de forma asincrona.
+
+    const file = event.target.files[0];
+    const fileReader = new FileReader();
+
+    // Hay que crear un manejador de evento que escuche el evento load, que tiene lugar cuando el fichero se ha cargado completamente, es decir, que esta listo para utilizarse.
+    // Este evento load, como tiene lugar asincronicamente, es decir, que no sabes cuando va a tener lugar,hay que implementarlo antes de proceder a solicitar que suba el archivo.
+
+    fileReader.onload = () => {
+        // En este punto ya tenemos el fichero, foto del estudiante, para mostrarlo en el elemento img
+        imgEstudiante.src = fileReader.result;
+    };
+
+    fileReader.readAsDataURL(file);
+});
