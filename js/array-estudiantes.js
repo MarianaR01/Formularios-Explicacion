@@ -24,6 +24,19 @@ formulario.addEventListener("submit", (event) => {
     // Objeto estudiante
     const estudiante = new Object();
 
+    // Comprobar si es un estudiante nuevo o si ya existe, comprobando el atributo value del input de type hidden del formulario. 
+    // Si es CredentialsContainer, implica que es un nuevo estudiante y generamos idEstudiante para el mismo, de lo contrario el valor del idEstudiante lo recuperamos del atributo value
+
+    const idEstudiante = document.querySelector("#idEstudiante");
+
+    const idEstudianteValue = Number.parseInt(idEstudiante.value)
+
+    estudiante.id = idEstudianteValue === 0 ?
+                        arrayEstudiantes.length + 1 :
+                        idEstudianteValue;
+
+    console.log(`Id del Estudiante ${estudiante.id}`);
+
     estudiante.nombre = document.querySelector("#nombre").value;
     estudiante.primerApellido = document.querySelector("#primerApellido").value;
     estudiante.segundoApellido = document.querySelector("#segundoApellido").value;
@@ -50,6 +63,20 @@ formulario.addEventListener("submit", (event) => {
 
     pintarTabla(arrayEstudiantes);
 
+    // Agregamos los manejadores de evento click para los botones de modificar estudiante
+
+    const botonesModificar = document.querySelectorAll("button[data-modificar]");
+
+    // Reccorrer la colecccion anterior y agregar un manejador de evento click a cada uno de los botones.
+
+    // Modificar
+
+    botonesModificar.forEach((botonModificar) => {
+        botonModificar.addEventListener("click", (event) => {
+            // alert(`El id del Estudiante aModificar es: ${event.target.getAttribute("value")}`);
+        });
+    });
+
 });
 
 function pintarTabla(arrayDeLosEstudiantes) {
@@ -73,6 +100,15 @@ function pintarTabla(arrayDeLosEstudiantes) {
         const tdGenero = document.createElement("td");
         const tdFacultad = document.createElement("td");
         const tdSalario = document.createElement("td");
+        const tdModificar = document.createElement("td");
+
+        const btnModificar = document.createElement("button");
+        btnModificar.setAttribute("type", "button");
+        btnModificar.setAttribute("value", objEstudiante.id);
+        btnModificar.setAttribute("data-modificar", "modificar");
+        btnModificar.textContent = "Modificar";
+
+        tdModificar.appendChild(btnModificar);
 
         tdNombre.textContent = objEstudiante.nombre;
         tdPrimerApellido.textContent = objEstudiante.primerApellido;
@@ -93,6 +129,7 @@ function pintarTabla(arrayDeLosEstudiantes) {
         fila.appendChild(tdGenero);
         fila.appendChild(tdFacultad);
         fila.appendChild(tdSalario);
+        fila.appendChild(tdModificar);
 
         cuerpoTabla.appendChild(fila);
     }
