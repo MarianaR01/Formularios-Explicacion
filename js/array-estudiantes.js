@@ -49,6 +49,25 @@ formulario.addEventListener("submit", (event) => {
     estudiante.facultad = document.querySelector("#facultad").value;
     estudiante.salario = document.querySelector("#beca").value;
 
+    // Recuperar las mascotas
+
+    const tieneMascotas = document.querySelector("#tieneMascotas");
+    const listadoMascotas = document.querySelector("#mascotas");
+
+    estudiante.mascotas = new Object();
+
+    if (tieneMascotas.checked) {
+        console.log("Tiene mascotas");
+        if (listadoMascotas.selectedOptions.length !== 0) {
+            estudiante.mascotas.mascotasSeleccionadas = Array.from(listadoMascotas.selectedOptions)
+                    .map((op) => op.value);
+        }
+    } else {
+        console.log("No tiene mascotas");
+    }
+
+    // Recuperar el nombre del fichero de imagen (foto)
+
     // Comprobar si el objeto estudiant se ha creado correctamente
     console.log(estudiante);
 
