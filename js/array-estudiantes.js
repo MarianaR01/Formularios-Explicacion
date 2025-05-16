@@ -117,6 +117,17 @@ formulario.addEventListener("submit", (event) => {
         document.querySelector("#email").value = estudianteAModificar.email;
         document.querySelector("#fechaNacimiento").value = estudianteAModificar.fechaNacimiento;
         document.querySelector("#fechaAlta").value = estudianteAModificar.fechaAlta;
+
+        // Se puede pedir obtener una coleccion de todos los elementos input que tienen el atributo name="genero" y recorrer la coleccion resultante para establecer la propiedad checked al input que corresponda con el genero del estudiante a modificar.
+
+        // Ejercicio # 1. Se puede pedir obtener una coleccion de todos los elementos input
+        // que tienen el atributo name="genero" y recorrer la coleccion resultante
+        // para establecer la propiedad checked al input que corresponda con el genero 
+        // del estudiante a modificar.
+
+        document.querySelector("#mujer").checked = estudianteAModificar.genero === "MUJER";
+        document.querySelector("#hombre").checked = estudianteAModificar.genero === "HOMBRE";
+        document.querySelector("#otro").checked = estudianteAModificar.genero === "OTRO";
         });
     });
 
