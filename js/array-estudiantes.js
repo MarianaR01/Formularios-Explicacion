@@ -84,9 +84,18 @@ formulario.addEventListener("submit", (event) => {
     // Limpiar formulario
     formulario.reset();
 
-    // Agregar el estudiante al array de Estudiantes
+    // Comprobar si se trata de un nuevo estudiante o estamos modificando uno existente
 
-    arrayEstudiantes.push(estudiante);
+    if (estudiante.id !== 0){
+        // Eliminar el estudiante del array de estudiantes
+        // Buscar en el array de estudiantes el que tiene el id que estamos modificando y eliminarlo
+        const foundIndex = arrayEstudiantes.findIndex(est => est.id === estudiante.id);
+        console.log(`Indice encontrado ${foundIndex}`);
+    } else {
+        arrayEstudiantes.push(estudiante);
+    }
+
+    
 
     console.log(arrayEstudiantes);
 
@@ -157,7 +166,13 @@ formulario.addEventListener("submit", (event) => {
         } else {
             document.querySelector("#tieneMascotas").checked = false;
             document.querySelector("#description").value = "";
-        }        
+        }
+        
+        // Recuperar el nombre de la foto del estudiante
+        // Como la foto no es requerida
+        if (estudianteAModificar.foto !== undefined){
+            document.querySelector("#imgEstudiante").src = `imagenes/${estudianteAModificar.foto}`;
+        }
 
         });
     });
