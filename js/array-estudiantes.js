@@ -118,7 +118,7 @@ formulario.addEventListener("submit", (event) => {
         document.querySelector("#fechaNacimiento").value = estudianteAModificar.fechaNacimiento;
         document.querySelector("#fechaAlta").value = estudianteAModificar.fechaAlta;
         document.querySelector("#facultad").value = estudianteAModificar.facultad;
-
+        document.querySelector("#beca").value = estudianteAModificar.salario;
 
         // Se puede pedir obtener una coleccion de todos los elementos input que tienen el atributo name="genero" y recorrer la coleccion resultante para establecer la propiedad checked al input que corresponda con el genero del estudiante a modificar.
 
@@ -131,6 +131,33 @@ formulario.addEventListener("submit", (event) => {
             radiosGenero.forEach(radio => {
             radio.checked = radio.value === estudianteAModificar.genero;
         });
+
+        /* Para marcar ek checkbox de tiene mascotas, lo primero que hay que averiguar es si existe el objeto mascotas, como una propiedad del objeto estudiante. */
+
+        if (estudianteAModificar.mascotas !== undefined){
+            document.querySelector("#tieneMascotas").checked = true;
+
+            /*Ejercio # 3. Marcar en el deplegable las mascotas que tiene el estudiante*/
+        
+            const listadoMascotas = document.querySelector("#mascotas");
+        
+            // Recorremos las opciones del <select multiple>
+            for (let opcion of listadoMascotas.options) {
+                // Marcamos como seleccionada si el valor está en el array del estudiante
+                opcion.selected = estudianteAModificar.mascotas.mascotasSeleccionadas.includes(opcion.value);
+            }
+        
+            // Si tiene "otro", rellenar también la descripción (si existe esa propiedad)
+            if (estudianteAModificar.mascotas.descriptionOtroTipo) {
+                document.querySelector("#description").value = estudianteAModificar.mascotas.descriptionOtroTipo;
+            } else {
+                document.querySelector("#description").value = "";
+            }
+        
+        } else {
+            document.querySelector("#tieneMascotas").checked = false;
+            document.querySelector("#description").value = "";
+        }        
 
         });
     });
