@@ -102,14 +102,21 @@ formulario.addEventListener("submit", (event) => {
 
     botonesModificar.forEach((botonModificar) => {
         botonModificar.addEventListener("click", (event) => {
-            // alert(`El id del Estudiante aModificar es: ${event.target.getAttribute("value")}`);
-            // Recorrer al array de Estudiantes y filtrar por el idEstudiante que tenemos en el boton
-            const estudianteAModificar = arrayEstudiantes
-                    .filter(estudiante => estudiante.id === event.target.getAttribute("value"));
-
-            // El valor de las propiedades del estudianteAModificar volcarlas en el formulario
-
-            document.querySelector("#nombre").value = estudianteAModificar.nombre;
+        // alert(El id del Estudiante a Modificar es: ${event.target.getAttribute("value")});
+        // Recorrer al array de Estudiantes y filtrar por el idEstudiante que tenemos en el boton
+        const estudianteAModificar = arrayEstudiantes
+        .find(estudiante => estudiante.id == event.target.getAttribute("value"));
+        
+        
+        // El valor de las propiedades del estudianteAModificar vorcarlas en el formulario
+        
+        document.querySelector("#idEstudiante").value = estudianteAModificar.id;
+        document.querySelector("#nombre").value = estudianteAModificar.nombre;
+        document.querySelector("#primerApellido").value = estudianteAModificar.primerApellido;
+        document.querySelector("#segundoApellido").value = estudianteAModificar.segundoApellido;
+        document.querySelector("#email").value = estudianteAModificar.email;
+        document.querySelector("#fechaNacimiento").value = estudianteAModificar.fechaNacimiento;
+        document.querySelector("#fechaAlta").value = estudianteAModificar.fechaAlta;
         });
     });
 
