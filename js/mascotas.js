@@ -50,6 +50,11 @@ imgFile.addEventListener("change", (event) => {
     fileReader.onload = () => {
         // En este punto ya tenemos el fichero, foto del estudiante, para mostrarlo en el elemento img
         imgEstudiante.src = fileReader.result;
+
+        // Nombre del archivo de imagen
+
+        console.log("Nombre del archivo de foto: ", file.name);
+        document.querySelector("#nombreDelArchivoFoto").textContent = file.name;
     };
 
     fileReader.readAsDataURL(file);

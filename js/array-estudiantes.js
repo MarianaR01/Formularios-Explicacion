@@ -54,19 +54,29 @@ formulario.addEventListener("submit", (event) => {
     const tieneMascotas = document.querySelector("#tieneMascotas");
     const listadoMascotas = document.querySelector("#mascotas");
 
-    estudiante.mascotas = new Object();
+    // estudiante.mascotas = new Object();
 
     if (tieneMascotas.checked) {
         console.log("Tiene mascotas");
         if (listadoMascotas.selectedOptions.length !== 0) {
-            estudiante.mascotas.mascotasSeleccionadas = Array.from(listadoMascotas.selectedOptions)
-                    .map((op) => op.value);
+
+            const otroTipoSeleccionada = Array.from(listadoMascotas.selectedOptions)
+                    .map(op => op.value)
+                    .includes("otro");
+
+            estudiante.mascotas = {
+                mascotasSeleccionadas: Array.from(listadoMascotas.selectedOptions).map((op) => op.value),
+                ...(otroTipoSeleccionada ? {descriptionOtroTipo: document.querySelector("#description").value} :
+                {})
+            };
         }
     } else {
         console.log("No tiene mascotas");
     }
 
     // Recuperar el nombre del fichero de imagen (foto)
+
+    estudiante.foto = document.querySelector("#imgFile").value;
 
     // Comprobar si el objeto estudiant se ha creado correctamente
     console.log(estudiante);
@@ -93,6 +103,13 @@ formulario.addEventListener("submit", (event) => {
     botonesModificar.forEach((botonModificar) => {
         botonModificar.addEventListener("click", (event) => {
             // alert(`El id del Estudiante aModificar es: ${event.target.getAttribute("value")}`);
+            // Recorrer al array de Estudiantes y filtrar por el idEstudiante que tenemos en el boton
+            const estudianteAModificar = arrayEstudiantes
+                    .filter(estudiante => estudiante.id === event.target.getAttribute("value"));
+
+            // El valor de las propiedades del estudianteAModificar volcarlas en el formulario
+
+            document.querySelector("#nombre").value = estudianteAModificar.nombre;
         });
     });
 
