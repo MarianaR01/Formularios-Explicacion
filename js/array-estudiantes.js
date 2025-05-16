@@ -125,9 +125,11 @@ formulario.addEventListener("submit", (event) => {
         // para establecer la propiedad checked al input que corresponda con el genero 
         // del estudiante a modificar.
 
-        document.querySelector("#mujer").checked = estudianteAModificar.genero === "MUJER";
-        document.querySelector("#hombre").checked = estudianteAModificar.genero === "HOMBRE";
-        document.querySelector("#otro").checked = estudianteAModificar.genero === "OTRO";
+        const radiosGenero = document.querySelectorAll("input[name='genero']");
+            radiosGenero.forEach(radio => {
+            radio.checked = radio.value === estudianteAModificar.genero;
+        });
+
         });
     });
 
