@@ -1,0 +1,27 @@
+Actividad del Lunes 19
+
+Ejercicio # 1
+
+Agregar checkbox al final de cada fila de la tabla de estudiantes
+Agregar un botón al principio o al final de la tabla, que cuando se haga click en el mismo recorra todos los checkboxes de la tabla y elimine el estudiante correspondiente
+Pintar la tabla con los estudiantes que no hayan sido eliminados, es decir, actualizar la tabla.
+
+Ejercicio # 2
+
+Agregar un botón a cada estudiante que se muestra en la tabla, a continuación del checkbox de eliminar, con el texto “Detalles”
+Cuando se pulse en dicho botón, mostrar, después de la tabla:
+Nombre y apellidos del estudiante seleccionado
+Listado de las mascotas que tiene (Lista ordenada o no ordenada)
+Foto del estudiante
+
+Ejercicio # 3.
+
+Aplicar un layout (diseño) moderno al formulario, utilizando CSS Float, CSS Flex, CSS Grid Layout, o BootStrap:
+
+Una cabecera que abarque el 100% del ancho del view port.
+El formulario ocupando el 50% del ancho, y a la izquierda.
+A la derecha del formulario, el detalle del estudiante seleccionado
+La tabla con los estudiantes dados de alta, que se muestre por debajo del formulario y la sesión de detalles.
+Sugerencias: 
+Utilizar CSS Grid layout, para el look and feel del sitio web, es decir, para posicionar los elementos del proyecto formulario
+Utilizar BootStrap para aplicar estilos al formulario, a la tabla y al resto de los elementos HTML.

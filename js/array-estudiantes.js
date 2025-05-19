@@ -29,7 +29,13 @@ formulario.addEventListener("submit", (event) => {
 
     const idEstudiante = document.querySelector("#idEstudiante");
 
-    const idEstudianteValue = Number.parseInt(idEstudiante.value)
+    const idEstudianteValue = Number.parseInt(idEstudiante.value);
+
+    let estudianteNuevo = true;
+
+    if (idEstudianteValue !==0){
+        estudianteNuevo = false;
+    }
 
     estudiante.id = idEstudianteValue === 0 ?
                         arrayEstudiantes.length + 1 :
@@ -76,7 +82,7 @@ formulario.addEventListener("submit", (event) => {
 
     // Recuperar el nombre del fichero de imagen (foto)
 
-    estudiante.foto = document.querySelector("#imgFile").value;
+    estudiante.foto = document.querySelector("#nombreDelArchivoFoto").value;
 
     // Comprobar si el objeto estudiant se ha creado correctamente
     console.log(estudiante);
@@ -86,11 +92,21 @@ formulario.addEventListener("submit", (event) => {
 
     // Comprobar si se trata de un nuevo estudiante o estamos modificando uno existente
 
-    if (estudiante.id !== 0){
+    if (!estudianteNuevo){
         // Eliminar el estudiante del array de estudiantes
         // Buscar en el array de estudiantes el que tiene el id que estamos modificando y eliminarlo
         const foundIndex = arrayEstudiantes.findIndex(est => est.id === estudiante.id);
         console.log(`Indice encontrado ${foundIndex}`);
+
+        // Mostrar el array de Estudiantes original, sin el estudiante modificado
+        console.log("Array de Estudiantes Original");
+        console.log(arrayEstudiantes);
+
+        // Sustituir el estudiante encontrado en el array de estudiantes por el estudiante que hemos modificado
+        arrayEstudiantes.splice(foundIndex, 1, estudiante);
+        // Mostrar en la consola el nuevo array de estudiantes a ver si se ha sustituido el estudiante que se ha modificado
+        console.log("Array de Estudiantes con el Estudiante Modificado");
+        console.log(arrayEstudiantes);
     } else {
         arrayEstudiantes.push(estudiante);
     }
@@ -100,6 +116,10 @@ formulario.addEventListener("submit", (event) => {
     console.log(arrayEstudiantes);
 
     pintarTabla(arrayEstudiantes);
+
+    // Establecer a cero el atributo value del campo input, oculto, donde se almacena el id del estudiante.
+
+    document.querySelector("#idEstudiante").value = "0";
 
     // Agregamos los manejadores de evento click para los botones de modificar estudiante
 
