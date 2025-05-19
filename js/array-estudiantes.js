@@ -82,13 +82,22 @@ formulario.addEventListener("submit", (event) => {
 
     // Recuperar el nombre del fichero de imagen (foto)
 
-    estudiante.foto = document.querySelector("#nombreDelArchivoFoto").value;
+    const inputFoto = document.querySelector("#imgFile");
+    estudiante.foto = inputFoto.files.length > 0 ? `imagenes/${inputFoto.files[0].name}` : "";
+
+    document.querySelector("#imgFile").addEventListener("change", function() {
+        const fileName = this.files.length > 0 ? this.files[0].name : "";
+        document.querySelector("#nombreDelArchivoFoto").textContent = fileName;
+    });    
+
 
     // Comprobar si el objeto estudiant se ha creado correctamente
     console.log(estudiante);
 
     // Limpiar formulario
     formulario.reset();
+
+    document.querySelector("#imgEstudiante").src = "";
 
     // Comprobar si se trata de un nuevo estudiante o estamos modificando uno existente
 
@@ -129,132 +138,128 @@ formulario.addEventListener("submit", (event) => {
 
     // Modificar
 
-    botonesModificar.forEach((botonModificar) => {
-        botonModificar.addEventListener("click", (event) => {
-        // alert(El id del Estudiante a Modificar es: ${event.target.getAttribute("value")});
-        // Recorrer al array de Estudiantes y filtrar por el idEstudiante que tenemos en el boton
-        const estudianteAModificar = arrayEstudiantes
-        .find(estudiante => estudiante.id == event.target.getAttribute("value"));
-        
-        
-        // El valor de las propiedades del estudianteAModificar vorcarlas en el formulario
-        
-        document.querySelector("#idEstudiante").value = estudianteAModificar.id;
-        document.querySelector("#nombre").value = estudianteAModificar.nombre;
-        document.querySelector("#primerApellido").value = estudianteAModificar.primerApellido;
-        document.querySelector("#segundoApellido").value = estudianteAModificar.segundoApellido;
-        document.querySelector("#email").value = estudianteAModificar.email;
-        document.querySelector("#fechaNacimiento").value = estudianteAModificar.fechaNacimiento;
-        document.querySelector("#fechaAlta").value = estudianteAModificar.fechaAlta;
-        document.querySelector("#facultad").value = estudianteAModificar.facultad;
-        document.querySelector("#beca").value = estudianteAModificar.salario;
-
-        // Se puede pedir obtener una coleccion de todos los elementos input que tienen el atributo name="genero" y recorrer la coleccion resultante para establecer la propiedad checked al input que corresponda con el genero del estudiante a modificar.
-
-        // Ejercicio # 1. Se puede pedir obtener una coleccion de todos los elementos input
-        // que tienen el atributo name="genero" y recorrer la coleccion resultante
-        // para establecer la propiedad checked al input que corresponda con el genero 
-        // del estudiante a modificar.
-
-        const radiosGenero = document.querySelectorAll("input[name='genero']");
-            radiosGenero.forEach(radio => {
-            radio.checked = radio.value === estudianteAModificar.genero;
-        });
-
-        /* Para marcar ek checkbox de tiene mascotas, lo primero que hay que averiguar es si existe el objeto mascotas, como una propiedad del objeto estudiante. */
-
-        if (estudianteAModificar.mascotas !== undefined){
-            document.querySelector("#tieneMascotas").checked = true;
-
-            /*Ejercio # 3. Marcar en el deplegable las mascotas que tiene el estudiante*/
-        
-            const listadoMascotas = document.querySelector("#mascotas");
-        
-            // Recorremos las opciones del <select multiple>
-            for (let opcion of listadoMascotas.options) {
-                // Marcamos como seleccionada si el valor está en el array del estudiante
-                opcion.selected = estudianteAModificar.mascotas.mascotasSeleccionadas.includes(opcion.value);
-            }
-        
-            // Si tiene "otro", rellenar también la descripción (si existe esa propiedad)
-            if (estudianteAModificar.mascotas.descriptionOtroTipo) {
-                document.querySelector("#description").value = estudianteAModificar.mascotas.descriptionOtroTipo;
-            } else {
-                document.querySelector("#description").value = "";
-            }
-        
-        } else {
-            document.querySelector("#tieneMascotas").checked = false;
-            document.querySelector("#description").value = "";
-        }
-        
-        // Recuperar el nombre de la foto del estudiante
-        // Como la foto no es requerida
-        if (estudianteAModificar.foto !== undefined){
-            document.querySelector("#imgEstudiante").src = `imagenes/${estudianteAModificar.foto}`;
-        }
-
-        });
-    });
-
-});
 
 function pintarTabla(arrayDeLosEstudiantes) {
     const cuerpoTabla = document.querySelector("#bodyTable");
+    cuerpoTabla.innerHTML = ""; // Limpiar tabla
 
-    // Recorrer al array de Estudiantes y agregarlos a la tabla de estudiantesdocument.querySelector("#bodyTable")
-    // Primero eliminar las filas de las tabla
-    while (cuerpoTabla.hasChildNodes())
-        cuerpoTabla.removeChild(cuerpoTabla.firstChild);
-
-
-    for (const objEstudiante of arrayDeLosEstudiantes) {
+    for (let i = 0; i < arrayDeLosEstudiantes.length; i++) {
+        const estudiante = arrayDeLosEstudiantes[i];
         const fila = document.createElement("tr");
 
-        const tdNombre = document.createElement("td");
-        const tdPrimerApellido = document.createElement("td");
-        const tdSegundoApellido = document.createElement("td");
-        const tdCorreo = document.createElement("td");
-        const tdFechaNacimiento = document.createElement("td");
-        const tdFechaAlta = document.createElement("td");
-        const tdGenero = document.createElement("td");
-        const tdFacultad = document.createElement("td");
-        const tdSalario = document.createElement("td");
-        const tdModificar = document.createElement("td");
-
-        const btnModificar = document.createElement("button");
-        btnModificar.setAttribute("type", "button");
-        btnModificar.setAttribute("value", objEstudiante.id);
-        btnModificar.setAttribute("data-modificar", "modificar");
-        btnModificar.textContent = "Modificar";
-
-        tdModificar.appendChild(btnModificar);
-
-        tdNombre.textContent = objEstudiante.nombre;
-        tdPrimerApellido.textContent = objEstudiante.primerApellido;
-        tdSegundoApellido.textContent = objEstudiante.segundoApellido;
-        tdCorreo.textContent = objEstudiante.email;
-        tdFechaNacimiento.textContent = objEstudiante.fechaNacimiento;
-        tdFechaAlta.textContent = objEstudiante.fechaAlta;
-        tdGenero.textContent = objEstudiante.genero;
-        tdFacultad.textContent = objEstudiante.facultad;
-        tdSalario.textContent = objEstudiante.salario;
-
-        fila.appendChild(tdNombre);
-        fila.appendChild(tdPrimerApellido);
-        fila.appendChild(tdSegundoApellido);
-        fila.appendChild(tdCorreo);
-        fila.appendChild(tdFechaNacimiento);
-        fila.appendChild(tdFechaAlta);
-        fila.appendChild(tdGenero);
-        fila.appendChild(tdFacultad);
-        fila.appendChild(tdSalario);
-        fila.appendChild(tdModificar);
+        fila.innerHTML = `
+            <td><input type="checkbox" class="chkEliminar" data-index="${i}"></td>
+            <td>${estudiante.nombre}</td>
+            <td>${estudiante.primerApellido}</td>
+            <td>${estudiante.segundoApellido}</td>
+            <td>${estudiante.email}</td>
+            <td>${estudiante.fechaNacimiento}</td>
+            <td>${estudiante.fechaAlta}</td>
+            <td>${estudiante.genero}</td>
+            <td>${estudiante.facultad}</td>
+            <td>${estudiante.salario}</td>
+            <td>${estudiante.mascotas?.mascotasSeleccionadas?.join(", ") ?? "N/A"}</td>
+            <td>${estudiante.mascotas?.descriptionOtroTipo ?? ""}</td>
+            <td>
+                <button class="btnDetalles btn btn-info btn-sm" data-index="${i}">Detalles</button>
+                <button class="btnModificar btn btn-warning btn-sm" data-index="${i}">Modificar</button>
+            </td>
+        `;
 
         cuerpoTabla.appendChild(fila);
     }
+
+    // Agregar el evento a los botones modificar recién creados
+    const botonesModificar = document.querySelectorAll(".btnModificar");
+    botonesModificar.forEach(boton => {
+        boton.addEventListener("click", (event) => {
+            const index = event.target.dataset.index;
+            const estudiante = arrayDeLosEstudiantes[index];
+
+            document.querySelector("#imgEstudiante").src = "";
+
+            // Volcar los datos al formulario
+            document.querySelector("#idEstudiante").value = estudiante.id;
+            document.querySelector("#nombre").value = estudiante.nombre;
+            document.querySelector("#primerApellido").value = estudiante.primerApellido;
+            document.querySelector("#segundoApellido").value = estudiante.segundoApellido;
+            document.querySelector("#email").value = estudiante.email;
+            document.querySelector("#fechaNacimiento").value = estudiante.fechaNacimiento;
+            document.querySelector("#fechaAlta").value = estudiante.fechaAlta;
+            document.querySelector("#facultad").value = estudiante.facultad;
+            document.querySelector("#beca").value = estudiante.salario;
+
+            // Marcar género
+            const radiosGenero = document.querySelectorAll("input[name='genero']");
+            radiosGenero.forEach(radio => {
+                radio.checked = (radio.value === estudiante.genero);
+            });
+
+            // Mascotas
+            if (estudiante.mascotas !== undefined) {
+                document.querySelector("#tieneMascotas").checked = true;
+                document.querySelector("#grupoMascotas").style.display = "block";
+
+                const listadoMascotas = document.querySelector("#mascotas");
+                for (let opcion of listadoMascotas.options) {
+                    opcion.selected = estudiante.mascotas.mascotasSeleccionadas.includes(opcion.value);
+                }
+
+                document.querySelector("#description").value = estudiante.mascotas.descriptionOtroTipo ?? "";
+            } else {
+                document.querySelector("#tieneMascotas").checked = false;
+                document.querySelector("#grupoMascotas").style.display = "none";
+                document.querySelector("#description").value = "";
+                const listadoMascotas = document.querySelector("#mascotas");
+                listadoMascotas.selectedIndex = -1;
+            }
+
+            // Foto
+            if (estudiante.foto) {
+                document.querySelector("#imgEstudiante").src = estudiante.foto;
+            } else {
+                document.querySelector("#imgEstudiante").src = "";
+            }
+        });
+    });
 }
 
+document.getElementById("btnEliminarSeleccionados").addEventListener("click", () => {
+    const checkboxes = document.querySelectorAll(".chkEliminar");
+    const indicesAEliminar = [];
+
+    checkboxes.forEach(chk => {
+        if (chk.checked) {
+            indicesAEliminar.push(Number(chk.dataset.index));
+        }
+    });
+
+    // Eliminar en reversa para evitar reindexado
+    indicesAEliminar.sort((a, b) => b - a).forEach(i => {
+        arrayEstudiantes.splice(i, 1);
+    });
+
+    pintarTabla(arrayEstudiantes);
+});
+
+document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("btnDetalles")) {
+        const index = e.target.dataset.index;
+        const estudiante = arrayEstudiantes[index];
+
+        const contenedor = document.getElementById("detalleEstudiante");
+
+        contenedor.innerHTML = `
+            <h3>Detalles del estudiante</h3>
+            <p><strong>Nombre:</strong> ${estudiante.nombre} ${estudiante.primerApellido} ${estudiante.segundoApellido}</p>
+            <p><strong>Mascotas:</strong></p>
+            <ul>
+                ${(estudiante.mascotas?.mascotasSeleccionadas || []).map(m => `<li>${m}</li>`).join("")}
+            </ul>
+            ${estudiante.foto ? `<img src="${estudiante.foto}" alt="Foto de ${estudiante.nombre}" style="max-width: 200px;">` : "<p>No hay foto</p>"}
+        `;
+    }
+});
 
 const btnEjercicio1 = document.querySelector("#btnEj1");
 const htabla = document.querySelector("#hTabla");
@@ -300,7 +305,27 @@ btnEjercicio2.addEventListener("click", (event) => {
 
     const arrayResultante = arrayEstudiantes.filter(estudiante => estudiante.salario > salarioPromedio);
 
-    pintarTabla(arrayResultante);
+    pintarTabla(arrayResultante); 
+});
 
-    
+// Función para ocultar el grupo de mascotas
+function ocultarGrupoMascotas() {
+    document.querySelector("#grupoMascotas").style.display = "none";
+    document.querySelector("#description").value = "";
+    document.querySelector("#mascotas").selectedIndex = -1;
+    document.querySelector("#tieneMascotas").checked = false;
+}
+
+// Mostrar/ocultar en tiempo real según checkbox
+document.querySelector("#tieneMascotas").addEventListener("change", (e) => {
+    const grupo = document.querySelector("#grupoMascotas");
+    grupo.style.display = e.target.checked ? "block" : "none";
+});
+
+// Ocultar al enviar formulario si no está seleccionada
+formulario.addEventListener("submit", () => {
+    if (!document.querySelector("#tieneMascotas").checked) {
+        ocultarGrupoMascotas();
+    }
+});
 });
