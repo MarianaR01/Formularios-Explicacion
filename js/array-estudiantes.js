@@ -231,11 +231,16 @@ function pintarTabla(arrayDeLosEstudiantes) {
         boton.addEventListener("click", (event) => {
             const index = event.target.dataset.index;
 
-            // Eliminar el estudiante del array
-            arrayEstudiantes.splice(index, 1);
+            // Preguntar si está seguro de que quiere eliminar el estudiante
+            const confirmacion = confirm("¿Está seguro de que quiere eliminar este estudiante?");
+            
+            if (confirmacion) {
+                // Si la respuesta es afirmativa, eliminar el estudiante del array
+                arrayEstudiantes.splice(index, 1);
 
-            // Volver a pintar la tabla
-            pintarTabla(arrayEstudiantes);
+                // Volver a pintar la tabla para reflejar que el estudiante ha sido eliminado
+                pintarTabla(arrayEstudiantes);
+            }
         });
     });
 
