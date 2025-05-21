@@ -13,33 +13,55 @@ formulario.addEventListener("submit", (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    // Validación personalizada de la fecha de alta
+    // Inicializar variable de validez
+    let esValido = true;
+
+    // Validación de la fecha de alta
     const fechaAltaInput = document.querySelector("#fechaAlta");
     const fechaAlta = new Date(fechaAltaInput.value);
-
-    // Obtener la fecha y hora actuales
     const ahora = new Date();
 
-    // Si la fecha de alta es posterior a la fecha actual, mostrar la alerta
+    let fechaErrorSpan = fechaAltaInput.nextElementSibling;
+
+    // Comparar la fecha seleccionada con la fecha actual
     if (fechaAlta > ahora) {
-        // Cambiar el fondo a rojo y mostrar mensaje de error
-        fechaAltaInput.style.backgroundColor = 'red';
-
-        let errorSpan = fechaAltaInput.nextElementSibling;
-        if (!errorSpan || errorSpan.id !== "fechaAltaError") {
-            errorSpan = document.createElement('span');
-            errorSpan.id = "fechaAltaError";
-            errorSpan.style.color = 'red';
-            fechaAltaInput.parentNode.appendChild(errorSpan);
+        esValido = false;
+        fechaAltaInput.style.backgroundColor = 'red'; // Si la fecha es inválida
+        if (!fechaErrorSpan || fechaErrorSpan.id !== "fechaAltaError") {
+            fechaErrorSpan = document.createElement('span');
+            fechaErrorSpan.id = "fechaAltaError";
+            fechaErrorSpan.style.color = 'red';
+            fechaAltaInput.parentNode.appendChild(fechaErrorSpan);
         }
-        errorSpan.textContent = "La fecha de alta no puede ser posterior a la fecha actual.";
-
-        fechaAltaInput.focus(); // Enfocar el campo de la fecha de alta
-        return; // No enviar el formulario si la fecha es incorrecta
+        fechaErrorSpan.textContent = "La fecha de alta no puede ser posterior a la fecha actual.";
+    } else {
+        fechaAltaInput.style.backgroundColor = 'lightgreen'; // Si la fecha es válida
     }
 
-    // Si la fecha es válida, poner el fondo en verde
-    fechaAltaInput.style.backgroundColor = 'lightgreen';
+    // Validación del salario
+    const salarioInput = document.querySelector("#beca");
+    const salario = parseFloat(salarioInput.value);
+    let salarioErrorSpan = salarioInput.nextElementSibling;
+
+    // Validación de salario (entre 2000 y 4000)
+    if (salario < 2000 || salario > 4000 || isNaN(salario)) {
+        esValido = false;
+        salarioInput.style.backgroundColor = 'red'; // Si el salario es inválido
+        if (!salarioErrorSpan || salarioErrorSpan.id !== "salarioError") {
+            salarioErrorSpan = document.createElement('span');
+            salarioErrorSpan.id = "salarioError";
+            salarioErrorSpan.style.color = 'red';
+            salarioInput.parentNode.appendChild(salarioErrorSpan);
+        }
+        salarioErrorSpan.textContent = "El salario debe estar entre 2000 y 4000.";
+    } else {
+        salarioInput.style.backgroundColor = 'lightgreen'; // Si el salario es válido
+    }
+
+    // Si algún campo es inválido, no continuar con el envío del formulario
+    if (!esValido) {
+        return; // Detener el proceso si hay errores
+    }
 
     // Crear un objeto estudiante con los datos de los controles del 
     // formulario
@@ -356,7 +378,4 @@ formulario.addEventListener("submit", () => {
 if (!formulario.checkValidity()) {
     return;
 }
-
-
-
 });
