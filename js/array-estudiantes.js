@@ -218,11 +218,26 @@ function pintarTabla(arrayDeLosEstudiantes) {
             <td>
                 <button class="btnDetalles btn btn-info btn-sm" data-index="${i}">Detalles</button>
                 <button class="btnModificar btn btn-warning btn-sm" data-index="${i}">Modificar</button>
+                <button class="btnEliminar btn btn-danger btn-sm" data-index="${i}">Eliminar</button> <!-- Botón Eliminar -->
             </td>
         `;
 
         cuerpoTabla.appendChild(fila);
     }
+
+    // Agregar el evento a los botones "Eliminar" recién creados
+    const botonesEliminar = document.querySelectorAll(".btnEliminar");
+    botonesEliminar.forEach(boton => {
+        boton.addEventListener("click", (event) => {
+            const index = event.target.dataset.index;
+
+            // Eliminar el estudiante del array
+            arrayEstudiantes.splice(index, 1);
+
+            // Volver a pintar la tabla
+            pintarTabla(arrayEstudiantes);
+        });
+    });
 
     // Agregar el evento a los botones modificar recién creados
     const botonesModificar = document.querySelectorAll(".btnModificar");
