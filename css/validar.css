@@ -2,7 +2,7 @@
 introducido no tiene el formato esperado */
 
 input:invalid {
-    background-color: greenyellow;
+    background-color: red;
 }
 
 input:invalid + span:after {
@@ -33,4 +33,12 @@ input:valid + span:after {
 #badPrimerApellidoInfo::after,
 #badSegundoApellidoInfo::after {
     content: "!!! La primera letra tiene que ser en mayusculas, no se adminten numeros ni carecteres epeciales !!!";
+}
+
+#fechaAltaError::after {
+    content: " ❌";
+}
+
+#salarioError::after {
+    content: " ❌";
 }

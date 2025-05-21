@@ -14,54 +14,60 @@ formulario.addEventListener("submit", (event) => {
     event.stopPropagation();
 
     // Inicializar variable de validez
-    let esValido = true;
+let esValido = true;
 
-    // Validación de la fecha de alta
-    const fechaAltaInput = document.querySelector("#fechaAlta");
-    const fechaAlta = new Date(fechaAltaInput.value);
-    const ahora = new Date();
+// Validación de la fecha de alta
+const fechaAltaInput = document.querySelector("#fechaAlta");
+const fechaAlta = new Date(fechaAltaInput.value);
+const ahora = new Date();
 
-    let fechaErrorSpan = fechaAltaInput.nextElementSibling;
+let fechaErrorSpan = fechaAltaInput.nextElementSibling;
 
-    // Comparar la fecha seleccionada con la fecha actual
-    if (fechaAlta > ahora) {
-        esValido = false;
-        fechaAltaInput.style.backgroundColor = 'red'; // Si la fecha es inválida
-        if (!fechaErrorSpan || fechaErrorSpan.id !== "fechaAltaError") {
-            fechaErrorSpan = document.createElement('span');
-            fechaErrorSpan.id = "fechaAltaError";
-            fechaErrorSpan.style.color = 'red';
-            fechaAltaInput.parentNode.appendChild(fechaErrorSpan);
-        }
-        fechaErrorSpan.textContent = "La fecha de alta no puede ser posterior a la fecha actual.";
-    } else {
-        fechaAltaInput.style.backgroundColor = 'lightgreen'; // Si la fecha es válida
+// Comparar la fecha seleccionada con la fecha actual
+if (fechaAlta > ahora) {
+    esValido = false;
+    fechaAltaInput.style.backgroundColor = 'red'; // Si la fecha es inválida
+    if (!fechaErrorSpan || fechaErrorSpan.id !== "fechaAltaError") {
+        fechaErrorSpan = document.createElement('span');
+        fechaErrorSpan.id = "fechaAltaError";
+        fechaErrorSpan.style.color = 'red';
+        fechaAltaInput.parentNode.appendChild(fechaErrorSpan);
     }
-
-    // Validación del salario
-    const salarioInput = document.querySelector("#beca");
-    const salario = parseFloat(salarioInput.value);
-    let salarioErrorSpan = salarioInput.nextElementSibling;
-
-    // Validación de salario (entre 2000 y 4000)
-    if (salario < 2000 || salario > 4000 || isNaN(salario)) {
-        esValido = false;
-        salarioInput.style.backgroundColor = 'red'; // Si el salario es inválido
-        if (!salarioErrorSpan || salarioErrorSpan.id !== "salarioError") {
-            salarioErrorSpan = document.createElement('span');
-            salarioErrorSpan.id = "salarioError";
-            salarioErrorSpan.style.color = 'red';
-            salarioInput.parentNode.appendChild(salarioErrorSpan);
-        }
-        salarioErrorSpan.textContent = "El salario debe estar entre 2000 y 4000.";
-    } else {
-        salarioInput.style.backgroundColor = 'lightgreen'; // Si el salario es válido
+    fechaErrorSpan.textContent = " ❌ La fecha de alta no puede ser posterior a la fecha actual.";
+} else {
+    fechaAltaInput.style.backgroundColor = 'lightgreen'; // Si la fecha es válida
+    if (fechaErrorSpan) {
+        fechaErrorSpan.style.display = 'none'; // Ocultar el mensaje de error si la fecha es válida
     }
+}
 
-    // Si algún campo es inválido, no continuar con el envío del formulario
-    if (!esValido) {
-        return; // Detener el proceso si hay errores
+// Validación del salario
+const salarioInput = document.querySelector("#beca");
+const salario = parseFloat(salarioInput.value);
+let salarioErrorSpan = salarioInput.nextElementSibling;
+
+// Validación de salario (entre 2000 y 4000)
+if (salario < 2000 || salario > 4000 || isNaN(salario)) {
+    esValido = false;
+    salarioInput.style.backgroundColor = 'red'; // Si el salario es inválido
+    if (!salarioErrorSpan || salarioErrorSpan.id !== "salarioError") {
+        salarioErrorSpan = document.createElement('span');
+        salarioErrorSpan.id = "salarioError";
+        salarioErrorSpan.style.color = 'red';
+        salarioInput.parentNode.appendChild(salarioErrorSpan);
     }
+    salarioErrorSpan.textContent = " ❌ El salario debe estar entre 2000 y 4000.";
+} else {
+    salarioInput.style.backgroundColor = 'lightgreen'; // Si el salario es válido
+    if (salarioErrorSpan) {
+        salarioErrorSpan.style.display = 'none'; // Ocultar el mensaje de error si el salario es válido
+    }
+}
+
+// Si algún campo es inválido, no continuar con el envío del formulario
+if (!esValido) {
+    return; // Detener el proceso si hay errores
+}
 
     // Crear un objeto estudiante con los datos de los controles del 
     // formulario
@@ -142,6 +148,9 @@ formulario.addEventListener("submit", (event) => {
 
     // Limpiar formulario
     formulario.reset();
+
+    const grupoMascotas = document.querySelector("#grupoMascotas");
+    grupoMascotas.style.display = "none";
 
     document.querySelector("#imgEstudiante").src = "";
 
@@ -353,29 +362,4 @@ btnEjercicio2.addEventListener("click", (event) => {
 
     pintarTabla(arrayResultante); 
 });
-
-// Función para ocultar el grupo de mascotas
-function ocultarGrupoMascotas() {
-    document.querySelector("#grupoMascotas").style.display = "none";
-    document.querySelector("#description").value = "";
-    document.querySelector("#mascotas").selectedIndex = -1;
-    document.querySelector("#tieneMascotas").checked = false;
-}
-
-// Mostrar/ocultar en tiempo real según checkbox
-document.querySelector("#tieneMascotas").addEventListener("change", (e) => {
-    const grupo = document.querySelector("#grupoMascotas");
-    grupo.style.display = e.target.checked ? "block" : "none";
-});
-
-// Ocultar al enviar formulario si no está seleccionada
-formulario.addEventListener("submit", () => {
-    if (!document.querySelector("#tieneMascotas").checked) {
-        ocultarGrupoMascotas();
-    }
-});
-
-if (!formulario.checkValidity()) {
-    return;
-}
 });

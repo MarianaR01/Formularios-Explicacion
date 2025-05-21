@@ -54,3 +54,28 @@ Utilizar BootStrap para aplicar estilos al formulario, a la tabla y al resto de 
         cabecera, y el cuerpo no se ve.
         
         -->
+
+        // Validación de la fecha de alta
+    const fechaAltaInput = document.querySelector("#fechaAlta");
+    const fechaAlta = new Date(fechaAltaInput.value);
+    const ahora = new Date();
+
+    let fechaErrorSpan = fechaAltaInput.nextElementSibling;
+
+    // Comparar la fecha seleccionada con la fecha actual
+    if (fechaAlta > ahora) {
+        esValido = false;
+        fechaAltaInput.style.backgroundColor = 'red'; // Si la fecha es inválida
+        if (!fechaErrorSpan || fechaErrorSpan.id !== "fechaAltaError") {
+            fechaErrorSpan = document.createElement('span');
+            fechaErrorSpan.id = "fechaAltaError";
+            fechaErrorSpan.style.color = 'red';
+            fechaAltaInput.parentNode.appendChild(fechaErrorSpan);
+        }
+        fechaErrorSpan.textContent = "La fecha de alta no puede ser posterior a la fecha actual.";
+    } else {
+        fechaAltaInput.style.backgroundColor = 'lightgreen'; // Si la fecha es válida
+        if (fechaErrorSpan) {
+            fechaErrorSpan.style.display = 'none'; // Ocultar el error si la fecha es válida
+        }
+    }
