@@ -2,7 +2,7 @@
 introducido no tiene el formato esperado */
 
 input:invalid {
-    background-color: red;
+    background-color: greenyellow;
 }
 
 input:invalid + span:after {
@@ -10,7 +10,7 @@ input:invalid + span:after {
 }
 
 input:valid {
-    background-color: whitesmoke;
+    background-color: greenyellow;
 }
 
 input:valid + span:after {

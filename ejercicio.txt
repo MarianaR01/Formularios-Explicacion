@@ -25,3 +25,32 @@ La tabla con los estudiantes dados de alta, que se muestre por debajo del formul
 Sugerencias: 
 Utilizar CSS Grid layout, para el look and feel del sitio web, es decir, para posicionar los elementos del proyecto formulario
 Utilizar BootStrap para aplicar estilos al formulario, a la tabla y al resto de los elementos HTML.
+
+        <!-- Sin la Presencia de JavaScript: Los datos, la informacion que se recoge de los
+        controles del formulario (los elementos input, por ejemplo), se almacena, automaticamente
+        , cuando se presiona el boton (elemento HTML input con el atributo type establecido
+        al valor de submit) de enviar (Alta/Modificacion, en este caso) en los correspondiente
+        atributos name de cada control del formulario.
+        
+        ¿A donde se envian estos valores recogidos en los atributos name? 
+        
+        Se envian a la URL que se especifica en el atributo action del formulario, 
+        que normalmente tiene que ser un servidor web, que reciba la informacion
+        mediante el protocolo HTTP (Hypertext Transport Protocol) (Protocolo de Transporte de 
+        Hipertexto), que es un protocolo especialmente diseñado para enviar contenido en la WEB.
+        
+        El procotolo HTTP tiene muchos llamados verbos (acciones), entre los cuales estan
+        GET y POST, que tambien se les llaman metodos.
+        
+        Si utilizas el metodo GET para enviar los datos de un formulario, la informacion viajaria
+        en la cabecera del procolo HTTP y todo el mundo podria facilmente verla y accedar a ella,
+        por lo cual no es el metodo sugerido para enviar los datos de un formulario, porque
+        si recoges un contraseña y alguna informacion sensible, como una cuenta bancaria, etc.
+        estaria viajando como texto plano (plain text) (Texto que no esta encriptado ni cifrado)
+        en la cabecera del protocolo HTTP.
+
+        Por lo explicado anteriormente el metodo sugerido tiene que ser POST, donde la informacion
+        recogida de los controles del formulario viaja en el cuerpo del protocolo HTTP y no en la
+        cabecera, y el cuerpo no se ve.
+        
+        -->

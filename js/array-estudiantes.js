@@ -13,9 +13,33 @@ formulario.addEventListener("submit", (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    if (!formulario.checkValidity()) {
-        return;
+    // Validación personalizada de la fecha de alta
+    const fechaAltaInput = document.querySelector("#fechaAlta");
+    const fechaAlta = new Date(fechaAltaInput.value);
+
+    // Obtener la fecha y hora actuales
+    const ahora = new Date();
+
+    // Si la fecha de alta es posterior a la fecha actual, mostrar la alerta
+    if (fechaAlta > ahora) {
+        // Cambiar el fondo a rojo y mostrar mensaje de error
+        fechaAltaInput.style.backgroundColor = 'red';
+
+        let errorSpan = fechaAltaInput.nextElementSibling;
+        if (!errorSpan || errorSpan.id !== "fechaAltaError") {
+            errorSpan = document.createElement('span');
+            errorSpan.id = "fechaAltaError";
+            errorSpan.style.color = 'red';
+            fechaAltaInput.parentNode.appendChild(errorSpan);
+        }
+        errorSpan.textContent = "La fecha de alta no puede ser posterior a la fecha actual.";
+
+        fechaAltaInput.focus(); // Enfocar el campo de la fecha de alta
+        return; // No enviar el formulario si la fecha es incorrecta
     }
+
+    // Si la fecha es válida, poner el fondo en verde
+    fechaAltaInput.style.backgroundColor = 'lightgreen';
 
     // Crear un objeto estudiante con los datos de los controles del 
     // formulario
@@ -328,4 +352,11 @@ formulario.addEventListener("submit", () => {
         ocultarGrupoMascotas();
     }
 });
+
+if (!formulario.checkValidity()) {
+    return;
+}
+
+
+
 });
